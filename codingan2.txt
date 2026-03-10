@@ -1,0 +1,37 @@
+import cv2
+import numpy as np
+from google.colab.patches import cv2_imshow
+
+# Membaca gambar dengan nama file yang benar
+image = cv2.imread("ladycat.jpeg")
+
+if image is None:
+    print("File tidak ditemukan. Pastikan 'ladycat.jpeg' ada di folder.")
+else:
+    # Negative Image
+    negative = 255 - image
+
+    # Log Transformation
+    c = 255 / np.log(1 + np.max(image))
+    log_transform = c * (np.log(1 + image.astype(np.float64)))
+    log_transform = np.array(log_transform, dtype=np.uint8)
+
+    # Power-Law (Gamma) Transformation
+    gamma = 0.5
+    power_law = np.array(255 * (image / 255) ** gamma, dtype=np.uint8)
+
+    # Brightness Adjustment
+    brightness = cv2.convertScaleAbs(image, alpha=1.2, beta=50)
+
+    # Menampilkan hasil
+    cv2_imshow(image)
+    cv2_imshow(negative)
+    cv2_imshow(log_transform)
+    cv2_imshow(power_law)
+    cv2_imshow(brightness)
+
+    # Menyimpan hasil ke file
+    cv2.imwrite("ladycat_negative.jpg", negative)
+    cv2.imwrite("ladycat_log.jpg", log_transform)
+    cv2.imwrite("ladycat_powerlaw.jpg", power_law)
+    cv2.imwrite("ladycat_brightness.jpg", brightness)
